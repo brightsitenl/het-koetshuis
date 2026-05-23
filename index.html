@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Het Koetshuis — Bennekom | Fine Dining in de bossen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --forest: #0d1f14;
+      --forest-mid: #162a1c;
+      --forest-light: #1e3826;
+      --gold: #b8974a;
+      --gold-light: #d4b36a;
+      --cream: #f0ece2;
+      --parchment: #e8e0cc;
+      --muted: rgba(240,236,226,0.5);
+      --moss: #3a5c40;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--forest);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 60px;
+      background: linear-gradient(to bottom, rgba(13,31,20,0.97), transparent);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem; color: var(--gold); text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--cream); text-decoration: none;
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      opacity: 0.65; transition: opacity 0.3s, color 0.3s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-reserve {
+      padding: 10px 24px;
+      border: 1px solid rgba(184,151,74,0.4); color: var(--gold);
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .nav-reserve:hover { background: rgba(184,151,74,0.1); border-color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; height: 100vh; min-height: 700px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(30,56,38,0.6) 0%, transparent 55%),
+        linear-gradient(to bottom, var(--forest) 0%, var(--forest-mid) 60%, var(--forest) 100%);
+    }
+    /* Forest tree silhouettes */
+    .hero-trees {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 40%;
+      background:
+        linear-gradient(to bottom, transparent 0%, rgba(13,31,20,0.8) 60%, var(--forest) 100%);
+      display: flex; align-items: flex-end; justify-content: center;
+      overflow: hidden;
+    }
+    .tree {
+      width: 2px; background: rgba(30,56,38,0.6);
+      position: absolute; bottom: 0;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; max-width: 820px; padding: 0 30px;
+    }
+    .hero-awards {
+      display: flex; align-items: center; justify-content: center; gap: 24px;
+      margin-bottom: 32px; flex-wrap: wrap;
+    }
+    .hero-award {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.75;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .hero-award::before { content: '✦'; font-size: 0.5rem; }
+    .hero-divider { width: 1px; height: 18px; background: rgba(184,151,74,0.25); }
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 1.0; margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-subtitle {
+      font-size: 0.85rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 48px;
+    }
+    .hero-cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-gold {
+      padding: 16px 44px; background: var(--gold); color: var(--forest);
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      text-decoration: none; font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-outline {
+      padding: 16px 44px;
+      border: 1px solid rgba(184,151,74,0.35); color: var(--gold);
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(184,151,74,0.06); }
+    .hero-location {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(240,236,226,0.3);
+    }
+
+    /* ── AWARDS BAR ── */
+    .awards-bar {
+      background: var(--forest-mid);
+      border-top: 1px solid rgba(184,151,74,0.12);
+      border-bottom: 1px solid rgba(184,151,74,0.12);
+      padding: 30px 60px;
+      display: flex; align-items: center; justify-content: center; gap: 60px;
+      flex-wrap: wrap;
+    }
+    .award-item {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(240,236,226,0.45);
+    }
+    .award-item-icon { font-size: 1.4rem; }
+    .award-item-name { color: var(--gold); font-size: 0.72rem; }
+    .award-sep { width: 1px; height: 40px; background: rgba(184,151,74,0.15); }
+
+    /* ── PHILOSOPHY ── */
+    .philosophy {
+      max-width: 1100px; margin: 0 auto;
+      padding: 110px 60px;
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 90px;
+      align-items: center;
+    }
+    .philosophy-text .tag {
+      font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 22px;
+    }
+    .philosophy-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.15;
+      margin-bottom: 30px;
+    }
+    .philosophy-title em { color: var(--gold); font-style: italic; }
+    .philosophy-body {
+      font-size: 0.92rem; line-height: 1.9; color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .philosophy-quote {
+      padding: 20px 0 20px 24px;
+      border-left: 2px solid var(--gold);
+      font-family: 'DM Serif Display', serif;
+      font-style: italic; font-size: 1.2rem;
+      color: rgba(240,236,226,0.8); line-height: 1.6;
+    }
+    .philosophy-visual { position: relative; }
+    .philosophy-frame {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(160deg, var(--forest-light), var(--forest));
+      border: 1px solid rgba(184,151,74,0.15);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .philosophy-frame::before {
+      content: '';
+      position: absolute; inset: 22px;
+      border: 1px solid rgba(184,151,74,0.07);
+    }
+    .forest-graphic {
+      text-align: center;
+    }
+    .forest-graphic-icon { font-size: 3.5rem; opacity: 0.25; display: block; margin-bottom: 20px; }
+    .forest-graphic-text {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic; font-size: 1rem;
+      color: rgba(184,151,74,0.5);
+    }
+    .chefs-card {
+      position: absolute; bottom: -1px; left: -1px; right: -1px;
+      background: var(--gold); padding: 18px 22px;
+    }
+    .chefs-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1rem; color: var(--forest); font-weight: 700;
+    }
+    .chefs-title { font-size: 0.68rem; color: rgba(13,31,20,0.65); letter-spacing: 0.1em; margin-top: 2px; }
+
+    /* ── MENU SECTION ── */
+    .menu-section {
+      background: var(--forest-mid);
+      border-top: 1px solid rgba(184,151,74,0.1);
+      padding: 100px 60px;
+    }
+    .section-header { text-align: center; margin-bottom: 70px; }
+    .section-tag {
+      font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 18px;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+    .section-title em { color: var(--gold); font-style: italic; }
+    .menu-grid {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    }
+    .menu-card {
+      padding: 50px 44px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(184,151,74,0.1);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .menu-card:hover { background: rgba(184,151,74,0.05); border-color: rgba(184,151,74,0.22); }
+    .menu-card.featured { background: rgba(184,151,74,0.06); border-color: rgba(184,151,74,0.2); }
+    .menu-card-tag {
+      font-size: 0.64rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 18px;
+    }
+    .menu-card-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.7rem; margin-bottom: 16px;
+    }
+    .menu-card-desc {
+      font-size: 0.82rem; color: var(--muted); line-height: 1.8; margin-bottom: 28px;
+    }
+    .menu-card-price {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem; color: var(--gold);
+    }
+    .menu-card-price span { font-size: 0.8rem; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+    .menu-note {
+      max-width: 1000px; margin: 40px auto 0;
+      padding: 28px; text-align: center;
+      background: rgba(184,151,74,0.05);
+      border: 1px solid rgba(184,151,74,0.12);
+      font-size: 0.82rem; color: var(--muted); line-height: 1.7;
+    }
+    .menu-note strong { color: var(--gold); }
+
+    /* ── FOREST LOCATION ── */
+    .location-section {
+      max-width: 1100px; margin: 0 auto;
+      padding: 110px 60px;
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 90px;
+      align-items: center;
+    }
+    .location-visual {
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--forest-light), var(--forest));
+      border: 1px solid rgba(184,151,74,0.12);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .location-visual::before {
+      content: ''; position: absolute; inset: 18px;
+      border: 1px solid rgba(184,151,74,0.06);
+    }
+    .location-center { text-align: center; }
+    .location-icon { font-size: 3rem; opacity: 0.3; display: block; margin-bottom: 16px; }
+    .location-text {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic; color: rgba(184,151,74,0.45); font-size: 1rem;
+    }
+    .location-content .tag { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 22px; }
+    .location-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.2; margin-bottom: 28px;
+    }
+    .location-title em { color: var(--gold); font-style: italic; }
+    .location-body { font-size: 0.9rem; line-height: 1.9; color: var(--muted); margin-bottom: 28px; }
+    .location-details { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .location-details li {
+      display: flex; align-items: flex-start; gap: 14px;
+      font-size: 0.82rem; color: rgba(240,236,226,0.6); line-height: 1.6;
+    }
+    .location-details li::before {
+      content: '▸'; color: var(--gold); margin-top: 1px; flex-shrink: 0;
+    }
+
+    /* ── OPENINGSTIJDEN ── */
+    .openings-section {
+      background: var(--forest-mid);
+      border-top: 1px solid rgba(184,151,74,0.1);
+      padding: 80px 60px;
+    }
+    .openings-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+    .openings-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+      margin-top: 50px;
+    }
+    .openings-item {
+      padding: 28px 32px;
+      border: 1px solid rgba(184,151,74,0.1);
+      background: rgba(255,255,255,0.01);
+    }
+    .openings-day {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 8px;
+    }
+    .openings-time { font-family: 'DM Serif Display', serif; font-size: 1.2rem; }
+    .openings-type { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+
+    /* ── RESERVEREN ── */
+    .reserveren-section {
+      padding: 120px 60px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(30,56,38,0.5) 0%, transparent 60%),
+        var(--forest);
+    }
+    .reserveren-section .section-title { margin-bottom: 16px; }
+    .reserveren-body { max-width: 480px; font-size: 0.88rem; color: var(--muted); line-height: 1.8; margin-bottom: 48px; }
+    .reserveren-form { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 30px; }
+    .form-input {
+      padding: 15px 20px; min-width: 170px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(184,151,74,0.2);
+      color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+    }
+    .form-input::placeholder { color: rgba(240,236,226,0.3); }
+    .contact-row { font-size: 0.78rem; color: rgba(240,236,226,0.38); }
+    .contact-row a { color: var(--gold); text-decoration: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--forest-mid);
+      border-top: 1px solid rgba(184,151,74,0.12);
+      padding: 60px 60px 40px;
+    }
+    .footer-grid {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px;
+      margin-bottom: 50px;
+    }
+    .footer-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem; color: var(--gold); margin-bottom: 14px;
+    }
+    .footer-info { font-size: 0.8rem; color: rgba(240,236,226,0.38); line-height: 1.9; }
+    .footer-heading {
+      font-size: 0.63rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
+    }
+    .footer-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-list a { color: rgba(240,236,226,0.45); text-decoration: none; font-size: 0.8rem; transition: color 0.3s; }
+    .footer-list a:hover { color: var(--cream); }
+    .footer-bottom {
+      max-width: 1000px; margin: 0 auto;
+      padding-top: 28px; border-top: 1px solid rgba(184,151,74,0.1);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.7rem; color: rgba(240,236,226,0.28);
+    }
+    .footer-awards-row { display: flex; gap: 16px; }
+    .footer-award-badge {
+      font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(184,151,74,0.45);
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      .nav-links, .nav-reserve { display: none; }
+      .philosophy, .location-section { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .openings-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .awards-bar { gap: 24px; padding: 24px; }
+      .award-sep { display: none; }
+      .menu-section, .openings-section, .reserveren-section { padding: 60px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Het Koetshuis</a>
+  <ul class="nav-links">
+    <li><a href="#filosofie">Filosofie</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#locatie">Locatie</a></li>
+    <li><a href="#reserveren">Reserveren</a></li>
+  </ul>
+  <a href="#reserveren" class="nav-reserve">Reserveren</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-awards">
+      <span class="hero-award">Michelin Guide</span>
+      <div class="hero-divider"></div>
+      <span class="hero-award">Gault Millau</span>
+      <div class="hero-divider"></div>
+      <span class="hero-award">Winestarlist</span>
+      <div class="hero-divider"></div>
+      <span class="hero-award">Alliance Gastronomique</span>
+    </div>
+    <h1 class="hero-title">Fine dining in<br><em>de bossen</em><br>van Bennekom</h1>
+    <p class="hero-subtitle">Panoramaweg 23a — Bennekom · Gelderland</p>
+    <div class="hero-cta-group">
+      <a href="#reserveren" class="btn-gold">Tafel reserveren</a>
+      <a href="#menu" class="btn-outline">Bekijk de menu's</a>
+    </div>
+  </div>
+  <div class="hero-location">Bennekom · Gelderland · Nederland</div>
+</section>
+
+<!-- AWARDS BAR -->
+<div class="awards-bar">
+  <div class="award-item">
+    <span class="award-item-icon">⭐</span>
+    <span class="award-item-name">Michelin Guide</span>
+    <span>Erkend</span>
+  </div>
+  <div class="award-sep"></div>
+  <div class="award-item">
+    <span class="award-item-icon">🍷</span>
+    <span class="award-item-name">Gault Millau</span>
+    <span>Erkend</span>
+  </div>
+  <div class="award-sep"></div>
+  <div class="award-item">
+    <span class="award-item-icon">🌿</span>
+    <span class="award-item-name">Alliance Gastronomique</span>
+    <span>Lid</span>
+  </div>
+  <div class="award-sep"></div>
+  <div class="award-item">
+    <span class="award-item-icon">🍾</span>
+    <span class="award-item-name">Winestarlist</span>
+    <span>Erkend</span>
+  </div>
+  <div class="award-sep"></div>
+  <div class="award-item">
+    <span class="award-item-icon">🏡</span>
+    <span class="award-item-name">Logies</span>
+    <span>Beschikbaar</span>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="filosofie">
+  <div class="philosophy-text">
+    <span class="tag">Onze filosofie</span>
+    <h2 class="philosophy-title">Koken met <em>respect</em>,<br>liefde en creativiteit</h2>
+    <p class="philosophy-body">
+      Diep in de bossen van Bennekom — ver van de drukte, dicht bij wat telt —
+      creëren Anouk & Danny Löhr en Brandon de Bruin een keuken die seizoen als
+      leidraad neemt. Niet als trend, maar als overtuiging.
+    </p>
+    <p class="philosophy-body">
+      Elk product wordt gekozen met zorg. Elk gerecht met de handen van koks
+      die begrijpen dat de beste keuken begint bij respect voor de grondstof.
+      Het resultaat is een beleving die u niet vergeet.
+    </p>
+    <blockquote class="philosophy-quote">
+      "Koken met respect voor onze producten,<br>met liefde en creativiteit."
+    </blockquote>
+  </div>
+  <div class="philosophy-visual">
+    <div class="philosophy-frame">
+      <div class="philosophy-frame::before"></div>
+      <div class="forest-graphic">
+        <span class="forest-graphic-icon">🌲</span>
+        <span class="forest-graphic-text">In de bossen<br>van Bennekom</span>
+      </div>
+    </div>
+    <div class="chefs-card">
+      <div class="chefs-name">Anouk & Danny Löhr · Brandon de Bruin</div>
+      <div class="chefs-title">Keukenteam · Het Koetshuis · Bennekom</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <span class="section-tag">De tafel</span>
+    <h2 class="section-title">Proeverij van <em>het seizoen</em></h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <span class="menu-card-tag">Lunch</span>
+      <div class="menu-card-name">Lunch à la Carte</div>
+      <p class="menu-card-desc">
+        Een verfijnd lunchmenu op donderdag, vrijdag en zaterdag.
+        Verse bereidingen, seizoensgebonden ingrediënten, perfecte timing.
+      </p>
+      <div class="menu-card-price">Op aanvraag <span>/ dinsdag–zaterdag 12:00–13:30</span></div>
+    </div>
+    <div class="menu-card featured">
+      <span class="menu-card-tag">Signatuur diner</span>
+      <div class="menu-card-name">Menu Beleving</div>
+      <p class="menu-card-desc">
+        Vier of zes gangen door het seizoen — samengesteld door ons keukenteam.
+        Wijnbegeleiding op aanvraag. De puurste vorm van wat wij doen.
+      </p>
+      <div class="menu-card-price">€69,50 <span>/ 4 gangen</span></div>
+    </div>
+    <div class="menu-card featured">
+      <span class="menu-card-tag">Grand menu</span>
+      <div class="menu-card-name">Volledig Proefmenu</div>
+      <p class="menu-card-desc">
+        Zes gangen die samen een verhaal vertellen — van amuse tot petit four.
+        Voor de gast die de volledige beleving wil ondergaan.
+      </p>
+      <div class="menu-card-price">€125,00 <span>/ 6 gangen</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="menu-card-tag">Overnachten</span>
+      <div class="menu-card-name">Diner & Logies</div>
+      <p class="menu-card-desc">
+        Blijf overnachten in onze kamers in het bos en begin de volgende ochtend
+        met een ontbijt als verlengstuk van de avond ervoor.
+      </p>
+      <div class="menu-card-price">Op aanvraag <span>/ meerdere kamers beschikbaar</span></div>
+    </div>
+  </div>
+  <div class="menu-note">
+    <strong>Private dining</strong> beschikbaar voor besloten gezelschappen &nbsp;·&nbsp;
+    Wijnbegeleiding samengesteld door ons sommelier-team &nbsp;·&nbsp;
+    Laatste zondag van de maand: speciaal zondagsmenu
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="locatie">
+  <div class="location-visual">
+    <div class="location-center">
+      <span class="location-icon">🌲</span>
+      <span class="location-text">Panoramaweg 23a<br>Bennekom</span>
+    </div>
+  </div>
+  <div class="location-content">
+    <span class="tag">De locatie</span>
+    <h2 class="location-title">Weggedoken in het bos —<br><em>ver van alles,<br>dicht bij alles</em></h2>
+    <p class="location-body">
+      Het Koetshuis ligt aan de Panoramaweg in Bennekom, ingeklemd tussen bossen
+      en stilte. Een bestemming die u bewust opzoekt — en bij vertrek
+      niet snel vergeet. De omgeving is onderdeel van de beleving.
+    </p>
+    <ul class="location-details">
+      <li>Panoramaweg 23a, 6721 MK Bennekom</li>
+      <li>Omgeven door de bossen van de Veluwe</li>
+      <li>Voldoende parkeerruimte beschikbaar</li>
+      <li>Logies in de nabijheid van het restaurant</li>
+      <li>Bereikbaar via A12 / A15 richting Ede</li>
+    </ul>
+  </div>
+</section>
+
+<!-- OPENINGSTIJDEN -->
+<section class="openings-section">
+  <div class="openings-inner">
+    <span class="section-tag">Openingstijden</span>
+    <h2 class="section-title">Wanneer wij voor u <em>koken</em></h2>
+    <div class="openings-grid">
+      <div class="openings-item">
+        <span class="openings-day">Dinsdag — Zaterdag</span>
+        <div class="openings-time">Diner: 18:00–19:30</div>
+        <div class="openings-type">Tafelreservering vereist</div>
+      </div>
+      <div class="openings-item">
+        <span class="openings-day">Donderdag — Zaterdag</span>
+        <div class="openings-time">Lunch: 12:00–13:30</div>
+        <div class="openings-type">Tafelreservering vereist</div>
+      </div>
+      <div class="openings-item">
+        <span class="openings-day">Laatste zondag van de maand</span>
+        <div class="openings-time">Speciaal zondagsmenu</div>
+        <div class="openings-type">Op aanvraag reserveren</div>
+      </div>
+      <div class="openings-item">
+        <span class="openings-day">Zondag & Maandag</span>
+        <div class="openings-time">Gesloten</div>
+        <div class="openings-type">Uitgezonderd bijzondere dinsdagen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVEREN -->
+<section class="reserveren-section" id="reserveren">
+  <span class="section-tag">Reserveren</span>
+  <h2 class="section-title">Een tafel in de <em>bossen</em></h2>
+  <p class="reserveren-body">
+    Reserveer uw tafel en laat ons keukenteam een avond voor u samenstellen.
+    Wij adviseren u graag over wijnbegeleiding en speciale menu's.
+  </p>
+  <div class="reserveren-form">
+    <input class="form-input" type="text" placeholder="Naam">
+    <input class="form-input" type="date">
+    <select class="form-input">
+      <option value="">Menu kiezen</option>
+      <option>Lunch (€ p.m.)</option>
+      <option>Menu Beleving 4 gangen (€69,50)</option>
+      <option>Volledig Proefmenu 6 gangen (€125)</option>
+    </select>
+    <a href="#" class="btn-gold">Reserveer</a>
+  </div>
+  <p class="contact-row">
+    <a href="tel:+31318417370">+31 (0)318 41 73 70</a>
+    &nbsp;·&nbsp;
+    <a href="mailto:info@hetkoetshuis.nl">info@hetkoetshuis.nl</a>
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Het Koetshuis</div>
+      <p class="footer-info">
+        Panoramaweg 23a<br>
+        6721 MK Bennekom<br>
+        +31 (0)318 41 73 70<br>
+        info@hetkoetshuis.nl
+      </p>
+    </div>
+    <div>
+      <p class="footer-heading">Restaurant</p>
+      <ul class="footer-list">
+        <li><a href="#">Menu Beleving</a></li>
+        <li><a href="#">Proefmenu</a></li>
+        <li><a href="#">Lunch</a></li>
+        <li><a href="#">Private Dining</a></li>
+        <li><a href="#">Logies</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Informatie</p>
+      <ul class="footer-list">
+        <li><a href="#">Reserveren</a></li>
+        <li><a href="#">Openingstijden</a></li>
+        <li><a href="#">Routebeschrijving</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Het Koetshuis — Bennekom</span>
+    <div class="footer-awards-row">
+      <span class="footer-award-badge">Michelin</span>
+      <span class="footer-award-badge">·</span>
+      <span class="footer-award-badge">Gault Millau</span>
+      <span class="footer-award-badge">·</span>
+      <span class="footer-award-badge">Winestarlist</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
